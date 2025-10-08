@@ -1,0 +1,15 @@
+# /public/.htaccess
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# 1) Statikus fájlok és jól ismert fájlok: ne rewrite-olj
+RewriteCond %{REQUEST_URI} ^/assets/ [OR]
+RewriteCond %{REQUEST_URI} ^/favicon\.ico$ [OR]
+RewriteCond %{REQUEST_URI} ^/robots\.txt$ [OR]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule - [L]
+
+# 2) Minden más menjen a front controllerhez
+RewriteRule ^ index.php [QSA,L]
